@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITZ FIZZ | Car Scroll Animation</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #d4d4d4;
+            overflow-x: hidden;
+        }
+
+        .scroll-container {
+            height: 400vh;
+            position: relative;
+        }
+
+        .sticky-wrapper {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .track {
+            position: absolute;
+            width: 100%;
+            height: 180px;
+            background: #1a1a1a;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .progress-bar {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 0%;
+            background: #4ade80;
+            z-index: 1;
+        }
+
+       
+        .text-container {
+            position: absolute;
+            left: 0;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            z-index: 2;
+            white-space: nowrap;
+            padding-left: 50px;
+        }
+
+        .scrolling-text {
+            font-size: 100px;
+            font-weight: 900;
+            color: #1a1a1a; 
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            mix-blend-mode: normal;
+        }
+
+       
+        .car-container {
+            position: absolute;
+            left: -400px; 
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10; 
+            width: 600px;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .car-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
+        }
+
+        .stats-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .stat-card {
+            position: absolute;
+            padding: 25px 35px;
+            border-radius: 16px;
+            opacity: 0;
+            transform: scale(0.8);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            min-width: 180px;
+        }
+
+        .stat-card.top-left {
+            top: 8%;
+            left: 8%;
+            background: #d9f99d;
+        }
+
+        .stat-card.top-right {
+            top: 8%;
+            right: 8%;
+            background: #374151;
+            color: white;
+        }
+
+        .stat-card.bottom-left {
+            bottom: 8%;
+            left: 8%;
+            background: #7dd3fc;
+        }
+
+        .stat-card.bottom-right {
+            bottom: 8%;
+            right: 8%;
+            background: #fb923c;
+        }
+
+        .stat-percent {
+            font-size: 48px;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            font-weight: 600;
+            opacity: 0.9;
+            max-width: 160px;
+            line-height: 1.4;
+        }
+
+        @media (max-width: 768px) {
+            .scrolling-text { font-size: 48px; }
+            .track { height: 120px; }
+            .car-container { width: 400px; height: 170px; left: -300px; }
+            .stat-card { padding: 15px 20px; min-width: 140px; }
+            .stat-percent { font-size: 32px; }
+            .stat-label { font-size: 11px; max-width: 120px; }
+            .stat-card.top-left { top: 5%; left: 5%; }
+            .stat-card.top-right { top: 5%; right: 5%; }
+            .stat-card.bottom-left { bottom: 5%; left: 5%; }
+            .stat-card.bottom-right { bottom: 5%; right: 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scroll-container">
+        <div class="sticky-wrapper">
+            
+            <!-- Track -->
+            <div class="track">
+                <div class="progress-bar" id="progressBar"></div>
+                
+               
+                <div class="text-container" id="textContainer">
+                    <div class="scrolling-text" id="scrollingText">WELCOME ITZFIZZ</div>
+                </div>
+            </div>
+
+           
+            <div class="car-container" id="carContainer">
+                <img src="car.png" alt="Car" class="car-image" id="carImage">
+            </div>
+
+           
+            <div class="stats-container">
+                <div class="stat-card top-left" id="stat1">
+                    <div class="stat-percent">58%</div>
+                    <div class="stat-label">Increase in pick up point use</div>
+                </div>
+                <div class="stat-card top-right" id="stat2">
+                    <div class="stat-percent">27%</div>
+                    <div class="stat-label">Increase in pick up point use</div>
+                </div>
+                <div class="stat-card bottom-left" id="stat3">
+                    <div class="stat-percent">23%</div>
+                    <div class="stat-label">Decreased in customer phone calls</div>
+                </div>
+                <div class="stat-card bottom-right" id="stat4">
+                    <div class="stat-percent">40%</div>
+                    <div class="stat-label">Decreased in customer phone calls</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        const carContainer = document.getElementById('carContainer');
+        const progressBar = document.getElementById('progressBar');
+        const windowWidth = window.innerWidth;
+
+        const mainTl = gsap.timeline({
+            scrollTrigger: {
+                trigger: ".scroll-container",
+                start: "top top",
+                end: "bottom bottom",
+                scrub: 1,
+            }
+        });
+
+        
+        mainTl.to(progressBar, {
+            width: "100%",
+            ease: "none"
+        }, 0);
+
+        
+        mainTl.to(carContainer, {
+            left: "100%",
+            x: -300, 
+            ease: "none"
+        }, 0);
+
+        
+        const stats = ["#stat1", "#stat2", "#stat3", "#stat4"];
+        
+        stats.forEach((stat, index) => {
+            gsap.to(stat, {
+                opacity: 1,
+                scale: 1,
+                scrollTrigger: {
+                    trigger: ".scroll-container",
+                    start: `${10 + (index * 8)}% top`,
+                    end: `${20 + (index * 8)}% top`,
+                    scrub: 1,
+                }
+            });
+        });
+
+    </script>
+
+</body>
+</html>
